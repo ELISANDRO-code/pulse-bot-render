@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pulse Command Center</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <section id="loginView" class="auth-shell">
+    <form id="loginForm" class="auth-card">
+      <div class="brand-mark">P</div>
+      <h1>Pulse Command Center</h1>
+      <p>Central operacional da Pulse Tech Academy</p>
+      <label>E-mail<input id="email" type="email" autocomplete="username" required /></label>
+      <label>Senha<input id="password" type="password" autocomplete="current-password" required /></label>
+      <button type="submit">Entrar</button>
+      <small id="loginError"></small>
+    </form>
+  </section>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small">P</div><div><strong>Pulse</strong><span>Command Center</span></div></div>
+      <nav>
+        <button class="nav active" data-view="inbox">▣ <span>Conversas</span><b id="badgeOpen">0</b></button>
+        <button class="nav" data-view="crm">◫ <span>CRM</span></button>
+        <button class="nav" data-view="team">◎ <span>Equipe</span></button>
+        <button class="nav" data-view="reports">▥ <span>Indicadores</span></button>
+      </nav>
+      <div class="agent-card">
+        <span class="presence online"></span>
+        <div><strong id="meName">Atendente</strong><small id="meRole">agent</small></div>
+        <button id="logoutBtn" title="Sair">↪</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div><h2 id="pageTitle">Central de Conversas</h2><p id="pageSubtitle">Elisa + atendimento humano em uma única operação</p></div>
+        <div class="top-actions"><span id="clock"></span><button id="refreshBtn">Atualizar</button></div>
+      </header>
+
+      <section id="metrics" class="metrics"></section>
+
+      <section id="inboxView" class="content-grid">
+        <div class="conversation-list-panel">
+          <div class="filters">
+            <input id="searchInput" placeholder="Buscar cliente, telefone ou resumo..." />
+            <select id="statusFilter"><option value="">Todos</option><option value="open">Abertas</option><option value="waiting_human">Aguardando humano</option><option value="pending">Pendentes</option><option value="resolved">Resolvidas</option></select>
+            <select id="priorityFilter"><option value="">Prioridade</option><option value="urgent">Urgente</option><option value="high">Alta</option><option value="normal">Normal</option><option value="low">Baixa</option></select>
+            <label class="check"><input id="mineFilter" type="checkbox" /> Minhas</label>
+          </div>
+          <div id="conversationList" class="conversation-list"></div>
+        </div>
+
+        <div class="chat-panel empty" id="chatPanel">
+          <div id="emptyState" class="empty-state"><div class="empty-icon">✦</div><h3>Selecione uma conversa</h3><p>Veja o histórico, assuma o atendimento ou acompanhe a Elisa em tempo real.</p></div>
+          <div id="chatContent" class="hidden chat-content">
+            <div class="chat-header">
+              <div><h3 id="contactName"></h3><p><span id="contactPhone"></span> · <span id="channelName"></span></p></div>
+              <div class="chat-actions"><button id="takeoverBtn">Assumir</button><button id="aiToggleBtn">IA</button><button id="resolveBtn">Resolver</button></div>
+            </div>
+            <div id="aiSummary" class="ai-summary"></div>
+            <div id="messages" class="messages"></div>
+            <form id="composer" class="composer"><textarea id="messageInput" rows="2" placeholder="Digite uma resposta...  / para respostas rápidas"></textarea><button type="submit">Enviar</button></form>
+          </div>
+        </div>
+
+        <aside class="details-panel" id="detailsPanel">
+          <h3>Detalhes</h3>
+          <div id="detailsEmpty" class="muted">Selecione uma conversa.</div>
+          <div id="detailsContent" class="hidden">
+            <label>Etapa CRM<select id="crmStage"><option value="novo">Novo</option><option value="qualificado">Qualificado</option><option value="orcamento">Orçamento</option><option value="agendamento">Agendamento</option><option value="fechado">Fechado</option><option value="pago">Pago</option><option value="pos_venda">Pós-venda</option><option value="perdido">Perdido</option></select></label>
+            <label>Prioridade<select id="prioritySelect"><option value="low">Baixa</option><option value="normal">Normal</option><option value="high">Alta</option><option value="urgent">Urgente</option></select></label>
+            <label>Responsável<select id="assigneeSelect"></select></label>
+            <div class="detail-block"><span>Sentimento</span><strong id="sentiment"></strong></div>
+            <div class="detail-block"><span>Fila</span><strong id="queue"></strong></div>
+            <div class="detail-block"><span>Tags</span><div id="tags" class="tags"></div><form id="tagForm" class="inline-form"><input id="tagInput" placeholder="Nova tag"/><button>+</button></form></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="genericView" class="generic-view hidden"></section>
+    </main>
+  </div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
